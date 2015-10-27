@@ -17,9 +17,9 @@ accordingly I will highlight the difference by using **Test** whenever a functio
 Initialise the Test object's and brython (should it not have ran before)
 imports the io module inorder to use StringIO to mock input stream
 
-##### get_code
+##### Test.get_code
 
-Test.**get_code**
+Test.**get_code()**
 
 Returns the current solution that is being tested as string.
 useful when running static analysis on the users code
@@ -40,7 +40,7 @@ if len(Test.util.match(code, "else|elif")) > 0:
    
 sets code to run test against, used internally when running the tests
 
-##### set_input
+##### Test.set_input
 
 Test.**set_input([String|Array])**
 
@@ -87,9 +87,9 @@ returns the test report object the report is of the form
 This is used internally to collect evaluate whether the user solved the challenge as well as how effective was he in doing so
 
 
-##### run_code
+##### Test.run_code
 
-Test.**run_code**
+Test.**run_code()**
 
 run code the user's current solution returns the Debugger's session object an object used to get information about the run it contains the following information
 
@@ -117,7 +117,7 @@ Runs the test code that used internally to evaluate challenges
 
 Append an additional test to the report used internally by all test methods bellow
 
-##### ok
+##### Test.ok
 
 Test.**ok([Object] | [message:Sting][, score:Number][, tag:String])**
 
@@ -138,21 +138,73 @@ Example
    Test.ok("You did it", 10) # pass test while overwriting the default message and setting score
 ```
 
-Brython_Teser.**fail**
+##### Test.**fail**
+
+Test.**fail([Object] | [message:Sting][, score:Number][, tag:String])**
 
 Adds a failing test to the report with optional message, score and tag
 works same as Test.ok
-you can only assign positive score to passing tests
+you can only assign positive score to passing tests so fail can not go past 0 however you can assign negative.
 
 ```
    Test.fail()
+   Test.fail("Sorry you're missing a test case :)")
 ```
 
-Brython_Teser.**assert**
+##### Test.**assert**
 
-Brython_Teser.**expect**
+Test.**assert(Object | test [, message:Sting[, fail_message:Sting]][, score:Number][, tag:String])**
 
-Brython_Teser.**expect_for**
+Adds a test to the report with optional message, score and tag
+The test passes based on the boolean _test_ expression passed as the first argument
+
+follows similar rules to Test.ok
+
+Example
+
+```
+   Test.assert(1 < 3)
+   Test.assert(1 < 3,  10)
+   Test.assert(1 < 3,  "success", "fail", 10, "tag")
+   Test.assert(1 < 3,  "success", 10)
+   Test.assert({
+       "test": 1< 3,
+       "message": "success",
+       "fail_message": "fail",
+       "score": 10,
+       "tag": "tag",
+   })
+```
+
+##### Test.**expect**
+
+Test.**expect(Object | test, expect [, message:Sting[, fail_message:Sting]][, score:Number][, tag:String])**
+
+Adds a test to the report with optional message, score and tag
+The tests passes based on wether the test argument is deeply equal to the expected argument
+
+follows similar rules to Test.assert and Test.ok with the addition of an argument expect meant to test against expected value.
+can be used to compare any value but mostly used for string comparison
+the test value if string will be stripped of its last new line character (since print in python appends a newline character.
+
+The default message of expect in case was not overwritten is "Expected {test value} to equal {expected value}
+
+Example
+
+```
+   Test.expect(1,1)
+   Test.expect(True,True, 10)
+   Test.expect({
+       "test": "Hello There",
+       "expect": "Hello There"
+       "message": "success",
+       "fail_message": "fail",
+       "score": 10,
+       "tag": "tag",
+   })
+```
+
+Test.**expect_for**
 
 Brython_Teser.**matches**
 
