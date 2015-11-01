@@ -292,9 +292,13 @@ These methods mirror the behavior of the above methods with the expectation that
 Test.util.**matches(expect, test, flags)**
 
 test a regular expression except against a string test 
+
 @param  {String} expect a regex string
+
 @param  {String} test   string to test
+
 @param  {String} flags  flags for regex
+
 @return {Boolean}       whether the regex matches or not
 
 ##### Test.util.**match**
@@ -306,8 +310,11 @@ Useful for counting the number of occurrence of a pattern using the g flag
 and checking if something exists in the code in first place
 
 @param  {String} test   string to match
+
 @param  {String} expect a regex as string
+
 @param  {String} flags  flags for regex
+
 @return {Boolean}       whether the regex matches or not
 
 ##### Test.util.**exists**
@@ -317,7 +324,9 @@ Test.util.**exists(dict, key)**
 Check if a key exists in an object
 
 @param  {object} test   an object
+
 @param  {String} expect key to check for
+
 @return {Boolean}        whether the property is defined or not
 
 ##### Test.util.**expect**
@@ -328,7 +337,9 @@ check if test is equal to expected
 the test argument, if a string will be striped from it's last newline character
 
 @param  {object} test   an object
+
 @param  {String} exp    another object
+
 @return {Boolean}       whether test deeply equals expected
 
 
